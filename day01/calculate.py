@@ -1,24 +1,27 @@
 def calculate():
-    print("1. Add")
-    print("2. Subtract")
-    print("3. Multiply")
-    print("4. Divide")
-    choice = input("Choose an operation:")
+    try:    
+        print("1. Add")
+        print("2. Subtract")
+        print("3. Multiply")
+        print("4. Divide")
+        choice = input("Choose an operation:")
 
-    match (choice):
-        case "1":
-            result = add()
-            print("Result:", result)
-        case "2":
-            result = subtract()
-            print("Result:", result)
-        case "3":
-            result = multiply()
-            print("Result:", result)
-        case "4":
-            result = divide()
-            if result is not None:
+        match (choice):
+            case "1":
+                result = add()
                 print("Result:", result)
+            case "2":
+                result = subtract()
+                print("Result:", result)
+            case "3":
+                result = multiply()
+                print("Result:", result)
+            case "4":
+                result = divide()
+                if result is not None:
+                    print("Result:", result)
+    except ValueError:
+        print("Invalid input. Please enter a valid number.")
 
 
 def add():
